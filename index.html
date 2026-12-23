@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Princesita Linda</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#c4dcf2;--lila:#cdb9e8;--morado:#6d4a91;--cafe:#5a3d2e;--crema:#fbf6ee;--oro:#b8913f;--oro2:#f0d891}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--cafe);background:linear-gradient(170deg,var(--azul),var(--lila) 50%,#d9c3b0) fixed;min-height:100vh;overflow-x:hidden}
+.script,h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:var(--morado)}
+#inicio,#visor{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:20}
+#inicio{background:radial-gradient(circle,var(--crema),var(--lila) 70%,var(--azul))}
+#inicio.fuera{opacity:0;pointer-events:none;transition:opacity 1s}
+h1{font-size:clamp(3rem,13vw,5.5rem);line-height:1.1}
+h2{font-size:2.3rem;margin-bottom:8px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.boton{margin-top:22px;padding:13px 34px;border-radius:40px;background:var(--morado);color:var(--crema);border:2px solid var(--oro2);font-size:1.3rem}
+main{max-width:640px;margin:32px auto;background:var(--crema);padding:44px 28px;border:3px solid var(--oro);outline:1px solid var(--oro);outline-offset:8px;border-radius:180px 180px 14px 14px;box-shadow:0 20px 60px #5a3d2e55;text-align:center}
+@media(max-width:700px){main{margin:18px 14px}}
+main header{padding:30px 0 10px}
+p{font-size:1.38rem;line-height:1.65}
+section{padding:26px 0 0}
+.cora{display:block;margin:18px auto 0;width:74px;animation:latido 1.4s infinite}
+.cora svg{width:100%;display:block;filter:drop-shadow(0 5px 6px #6d4a9166)}
+.cora.visto svg path{fill:var(--oro2)}
+.cora:focus-visible,.boton:focus-visible{outline:3px solid var(--morado)}
+.pista{font-style:italic;font-size:1rem;color:var(--oro)}
+@keyframes latido{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.16)}}
+#visor{background:#3b2650e8;display:none}
+#visor.abierto{display:flex}
+.marco{background:var(--crema);padding:12px 12px 16px;border:4px double var(--oro);border-radius:200px 200px 16px 16px;width:min(360px,90vw);animation:abre .5s}
+.marco img,.marco video{width:100%;height:min(440px,58vh);object-fit:cover;border-radius:190px 190px 8px 8px;display:block}
+.marco p{margin-top:8px}
+@keyframes abre{from{transform:scale(.3);opacity:0}}
+.vuela{position:fixed;bottom:-30px;pointer-events:none;z-index:30;animation:sube linear forwards}
+@keyframes sube{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+#musica{position:fixed;right:12px;bottom:12px;z-index:10;margin:0;padding:8px 18px;font-size:1rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.vuela{display:none}}
+#eterno{position:fixed;inset:0;z-index:25;display:none;background:radial-gradient(circle at 50% 40%,#6d4a91,#2a1c45 55%,#120c22);color:var(--crema);text-align:center;overflow:hidden;cursor:pointer}
+#eterno.abierto{display:block;animation:aparece 1.2s}
+@keyframes aparece{from{opacity:0}}
+#cielo{position:absolute;inset:0;width:100%;height:100%}
+.texto{position:absolute;left:0;right:0;bottom:5vh;padding:0 18px}
+#dicho{font-family:'Great Vibes',cursive;font-size:clamp(2rem,8vw,3.2rem);color:var(--oro2);min-height:2.6em;text-shadow:0 0 18px #b8913f}
+#eterno .boton{margin-top:8px;font-size:1.1rem}
+
+body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:clamp(26px,6vw,70px);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2050%20220%27%3E%3Cpath%20d%3D%27M25%200C5%2040%205%2070%2025%20110S45%20180%2025%20220%27%20fill%3D%27none%27%20stroke%3D%27%238a6a4a%27%20stroke-width%3D%272.5%27/%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%2816%2030%29%20rotate%28200%29%27/%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%2812%2085%29%20rotate%28150%29%27/%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%2834%20135%29%20rotate%28-30%29%27/%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%2837%20185%29%20rotate%2820%29%27/%3E%3Cg%20transform%3D%27translate%2814%2055%29%20scale%281%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2836%20160%29%20scale%281.1%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2825%20110%29%20scale%280.7%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3C/svg%3E") repeat-y;background-size:100% auto;pointer-events:none;z-index:5;animation:trepa 18s linear infinite}
+body::before{left:0}body::after{right:0;transform:scaleX(-1);animation-direction:reverse}
+@keyframes trepa{to{background-position:0 calc(clamp(26px,6vw,70px) * 4.4)}}
+main{position:relative}
+@media(max-width:780px){main{margin:18px 36px;padding-left:18px;padding-right:18px}}
+.esq{position:absolute;width:clamp(62px,18vw,110px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M4%2020C4%2070%2030%2096%2080%2096%27/%3E%3Cpath%20d%3D%27M4%2055c22-6%2034%2010%2022%2018s-20-8-6-12%27/%3E%3Cpath%20d%3D%27M45%2096c6-22-10-34-18-22s8%2020%2012%206%27/%3E%3C/g%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%2812%2060%29%20rotate%28-60%29%27/%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%2840%2088%29%20rotate%28-20%29%27/%3E%3Cg%20transform%3D%27translate%2820%2080%29%20scale%281.4%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2810%2042%29%20scale%280.8%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2860%2092%29%20scale%280.8%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23e9c6e8%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.esq.i{left:-10px;bottom:-10px}.esq.d{right:-10px;bottom:-10px;transform:scaleX(-1)}
+main::before{content:"";position:absolute;top:-24px;left:50%;translate:-50%;width:min(280px,80%);aspect-ratio:4/1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2050%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M100%2030C75%205%2045%2045%208%2030%27/%3E%3Cpath%20d%3D%27M100%2030c25-25%2055%2015%2092%200%27/%3E%3C/g%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%2855%2028%29%20rotate%28200%29%27/%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%28145%2028%29%20rotate%28-20%29%27/%3E%3Cg%20transform%3D%27translate%2872%2026%29%20scale%281%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28128%2026%29%20scale%281%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28100%2023%29%20scale%281.6%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+section::before{content:"";display:block;width:190px;aspect-ratio:4/1;margin:0 auto 6px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2050%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M100%2030C75%205%2045%2045%208%2030%27/%3E%3Cpath%20d%3D%27M100%2030c25-25%2055%2015%2092%200%27/%3E%3C/g%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%2855%2028%29%20rotate%28200%29%27/%3E%3Cpath%20d%3D%27M0%200Q9%20-10%2020%200Q9%2010%200%200z%27%20fill%3D%27%238d9fc4%27%20transform%3D%27translate%28145%2028%29%20rotate%28-20%29%27/%3E%3Cg%20transform%3D%27translate%2872%2026%29%20scale%281%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28128%2026%29%20scale%281%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23c4dcf2%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28100%2023%29%20scale%281.6%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-7%27%20rx%3D%275%27%20ry%3D%277%27%20fill%3D%27%23b99be0%27%20stroke%3D%27%23b8913f%27%20stroke-width%3D%27.8%27%20transform%3D%27rotate%28288%29%27/%3E%3Ccircle%20r%3D%273.5%27%20fill%3D%27%23f0d891%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+main::after{content:"";position:absolute;inset:9px;border:2px dotted var(--oro);border-radius:170px 170px 8px 8px;pointer-events:none}
+.marco{position:relative}
+.petalo{position:fixed;top:-20px;width:14px;height:18px;border-radius:100% 0 100% 0;pointer-events:none;z-index:6;animation:cae linear infinite}
+@keyframes cae{to{transform:translate(60px,110vh) rotate(420deg)}}
+@media(prefers-reduced-motion:reduce){.petalo{display:none}body::before,body::after{animation:none}}
+[hidden]{display:none!important}
+#visor{padding:16px;gap:12px}
+#visor .marco{width:fit-content;min-width:min(260px,100%);max-width:min(92vw,640px);border-radius:20px;padding:12px}
+#visor .marco img,#visor .marco video{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);margin:0 auto;object-fit:contain;border-radius:8px}
+#visor .boton{margin-top:0;flex:none}
+</style>
+</head>
+<body>
+<audio id="cancion" src="Anhelo.mp3" loop></audio>
+
+<div id="inicio">
+  <h1>Para mi princesita</h1>
+  <p>Mi amor, mi prometida, mi todo.<br>Esto es solo para ti.</p>
+  <button class="boton" id="entrar">Abrir</button>
+</div>
+
+<main>
+  <header><h1>Mi MUJER</h1><p>Toca cada corazón.</p></header>
+  <div id="carta"></div>
+  <section>
+    <h2>TE AMOOOO, mi TODOOO</h2>
+    <p>Hoy, mañana, toda la eternidad y más allá.</p>
+    <img src="final.jpg" alt="Mi amor eterno" style="display:block;max-width:100%;height:auto;margin:20px auto 0;padding:8px;border:4px double var(--oro);border-radius:16px">
+    <p class="script" style="font-size:2.4rem;margin-top:14px">Eternamente tuyo, tu latoso, FER</p>
+    <button class="boton" id="final">Para siempre</button>
+  </section>
+<i class="esq i"></i><i class="esq d"></i>
+</main>
+
+<div id="visor" role="dialog" aria-modal="true">
+  <div class="marco"><img id="foto" alt="Mi niña hermosa"><video id="video" muted loop playsinline hidden></video><p id="frase" class="script"></p></div>
+  <button class="boton" id="cerrar">Volver</button>
+</div>
+<div id="eterno" role="dialog" aria-modal="true">
+  <canvas id="cielo"></canvas>
+  <div class="texto"><p id="dicho" aria-live="polite"></p><p>Toca el cielo</p><button class="boton" id="regresar">Volver a la carta</button></div>
+</div>
+<button class="boton" id="musica" hidden>Pausar canción</button>
+
+<script>
+// CAMBIA AQUÍ: un archivo por corazón, en orden. Puede ser foto (.jpg .png) o video (.mp4)
+const medios=['foto1.jpg','video1.mp4','foto2.jpg','video2.mp4','foto3.jpg','video3.mp4','foto4.jpg','foto5.jpg'];
+// [título, texto, frase]
+const partes=[
+["Mi noviecita linda","Mi princesita, mi niña hermosa, mi corazoncito: te quiero, te adoro y te AMO con todo mi ser. No es un amor a medias ni de ratitos. Es entero, es inmenso y es completamente tuyo.","Mi niña hermosa"],
+["Mis ojitos lindos","Cuando me miras se me olvida cómo hablar y hasta cómo respirar. En tus ojitos encuentro mi casa, mi paz y todas las ganas de ser feliz. Podría perderme en ellos toda la vida y nunca querría que me encontraran.","Ahí me quiero perder"],
+["Perfecta ante mí","Todo de ti es perfecto ante mis ojos. Tu sonrisa, tu voz, tus manos, tu carácter, tus enojos, tu forma de querer. No te cambiaría ni un solo detalle, porque cada uno de ellos me enamora otra vez.","Perfecta, toda tú"],
+["No hay palabras","He buscado la manera de describirte y no existe una palabra que le haga justicia y honor a tu vitalidad. Llenas de luz todo lo que tocas, y a mí me llenas de vida. Eres lo más hermoso que mis ojos han visto y mi alma ha sentido.","Mi luz"],
+["Mi promesa","En lo más profundo de mi ser está grabado hacerte feliz a cada momento, en todo momento, durante toda mi existencia. Cuidarte, escucharte, consentirte, sostenerte y elegirte cada día, sin descanso y sin dudar.","Te elijo siempre"],
+["Mi futura esposita","Mi prometida, sueño con despertar a tu lado, con nuestra casita, con tu cabello en mi almohada y tus besos de buenos días. Quiero envejecer contigo y seguir viéndote con la misma cara de tonto enamorado.","Mi futura esposa"],
+["Mi dueña, mi TODO","Eres la mujer que siempre he querido y la que siempre voy a querer. Eres y serás mi adoración, mi dueña, mi amor eterno, MI MUJER. Mi corazón ya tiene nombre, y es el tuyo.","Mi TODOOO"],
+["Por siempre tú","Y si me preguntan qué quiero para el resto de mi vida, la respuesta eres tú. Tú en mis mañanas, tú en mis noches, tú en cada plan y en cada sueño. TE AMO, mi amor eterno, y no pienso dejar de hacerlo jamás, AMO amarte y AMARÉ cada momento a tu lado.","Por siempre, mi amor"]];
+
+const svg='<svg viewBox="0 0 100 92"><path d="M50 88C22 68 5 50 5 29 5 14 16 5 29 5c10 0 17 6 21 13C54 11 61 5 71 5c13 0 24 9 24 24 0 21-17 39-45 59z" fill="#8f6bb5" stroke="#b8913f" stroke-width="4"/><path d="M19 30c0-8 6-13 13-13" fill="none" stroke="#fbf6ee" stroke-width="4" stroke-linecap="round"/></svg>';
+const $=id=>document.getElementById(id);
+
+partes.forEach(([t,x,f],i)=>{
+  const s=document.createElement('section');
+  s.innerHTML=`<h2>${t}</h2><p>${x}</p><button class="cora" aria-label="Abrir foto ${i+1}">${svg}</button><span class="pista">ábreme</span>`;
+  s.querySelector('.cora').onclick=e=>{
+    e.currentTarget.classList.add('visto');
+    const src=medios[i], esVideo=/\.(mp4|webm|mov)$/i.test(src);
+    $('foto').hidden=esVideo;
+    $('video').hidden=!esVideo;
+    $(esVideo?'video':'foto').src=src;
+    if(esVideo)$('video').play().catch(()=>{});
+    $('frase').textContent=f;
+    $('visor').classList.add('abierto');
+    lluvia(18);
+  };
+  $('carta').appendChild(s);
+});
+['foto','video'].forEach(id=>$(id).onerror=()=>{$(id).hidden=true;$('frase').textContent='Falta el archivo: '+$(id).getAttribute('src')});
+$('cerrar').onclick=()=>{$('video').pause();$('visor').classList.remove('abierto')};
+
+function lluvia(n){
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    d.className='vuela';d.innerHTML=svg;
+    d.style.cssText=`left:${Math.random()*96}vw;width:${14+Math.random()*24}px;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()}s`;
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),9000);
+  }
+}
+const c=$('cancion'),m=$('musica');
+c.onplay=()=>{m.hidden=false;m.textContent='Pausar canción'};
+c.onpause=()=>m.textContent='Seguir canción';
+m.onclick=()=>c.paused?c.play():c.pause();
+$('entrar').onclick=()=>{$('inicio').classList.add('fuera');$('inicio').inert=true;c.play().catch(()=>{});lluvia(30)};
+const lienzo=$('cielo'),g=lienzo.getContext('2d'),colores=['#f0d891','#cdb9e8','#c4dcf2','#f3b6d0','#fbf6ee'];
+const frases=['Eres la mujer de mi vida','Mi prometida, mi futura esposita','Mi niña hermosa, mi corazoncito','En cada vida te volvería a elegir','Hacerte feliz, siempre y en todo momento','TE AMOOOO por toda la eternidad y más allá'];
+let W,H,puntos=[],chispas=[],estrellas=[],inicio,anim,reloj;
+function medir(){
+  W=lienzo.width=innerWidth;H=lienzo.height=innerHeight;
+  estrellas=Array.from({length:130},()=>[Math.random()*W,Math.random()*H,Math.random()*1.8+.4,Math.random()*6]);
+  const e=Math.min(W/36,H/55);
+  puntos=Array.from({length:150},(_,i)=>{
+    const t=i/150*Math.PI*2;
+    return{x:Math.random()*W,y:H+Math.random()*H,dx:16*Math.sin(t)**3*e,dy:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*e,c:colores[i%5]};
+  });
+}
+function corazon(x,y,s,c){
+  g.fillStyle=c;g.beginPath();g.moveTo(x,y+s);
+  g.bezierCurveTo(x-s*2,y-s*.3,x-s*.8,y-s*1.6,x,y-s*.5);
+  g.bezierCurveTo(x+s*.8,y-s*1.6,x+s*2,y-s*.3,x,y+s);g.fill();
+}
+function estallar(x,y){
+  for(let i=0;i<46;i++){const a=i/46*Math.PI*2,v=2+Math.random()*4;chispas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,v:1,c:colores[i%5]})}
+}
+function dibujar(t){
+  const s=(t-(inicio??=t))/1000,cy=H*.36,late=1+.06*Math.max(0,Math.sin(s*5))**3;
+  g.clearRect(0,0,W,H);
+  estrellas.forEach(([x,y,r,f])=>{g.globalAlpha=.35+.65*Math.abs(Math.sin(s+f));g.fillStyle='#fbf6ee';g.fillRect(x,y,r,r)});
+  g.globalAlpha=1;
+  puntos.forEach(p=>{p.x+=(W/2+p.dx*late-p.x)*.035;p.y+=(cy+p.dy*late-p.y)*.035;corazon(p.x,p.y,5,p.c)});
+  if(s>2){g.globalAlpha=Math.min(1,s-2);g.fillStyle='#f0d891';g.textAlign='center';g.textBaseline='middle';
+    g.shadowColor='#f0d891';g.shadowBlur=20;g.font=`${Math.min(W/6,H/10)}px 'Great Vibes',cursive`;g.fillText('A + F',W/2,cy);g.shadowBlur=0}
+  if(Math.random()<.03)estallar(Math.random()*W,Math.random()*H*.6);
+  chispas=chispas.filter(p=>p.v>0);
+  chispas.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.v-=.014;g.globalAlpha=Math.max(p.v,0);corazon(p.x,p.y,4,p.c)});
+  g.globalAlpha=1;
+  anim=requestAnimationFrame(dibujar);
+}
+$('final').onclick=()=>{
+  $('eterno').classList.add('abierto');medir();inicio=undefined;chispas=[];
+  let n=0;$('dicho').textContent=frases[0];
+  reloj=setInterval(()=>$('dicho').textContent=frases[++n%frases.length],3200);
+  anim=requestAnimationFrame(dibujar);
+};
+$('eterno').onclick=e=>estallar(e.clientX,e.clientY);
+$('regresar').onclick=()=>{$('eterno').classList.remove('abierto');cancelAnimationFrame(anim);clearInterval(reloj)};
+addEventListener('resize',()=>{if($('eterno').classList.contains('abierto'))medir()});
+for(let i=0;i<18;i++){
+  const d=document.createElement('i');d.className='petalo';
+  d.style.cssText=`left:${Math.random()*95}vw;background:${['#b99be0','#c4dcf2','#e9c6e8','#f0d891'][i%4]};animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;
+  document.body.appendChild(d);
+}
+</script>
+</body>
+</html>
